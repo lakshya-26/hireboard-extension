@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>HireBoard Autofill — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <header>
+      <h1>HireBoard Autofill</h1>
+      <p class="muted">Connect this browser extension to your HireBoard account.</p>
+    </header>
+
+    <section class="card">
+      <h2>Connection</h2>
+      <label>API base URL</label>
+      <input id="api-base" type="text" />
+      <label>Extension token</label>
+      <input id="api-token" type="password" placeholder="hb_ext_..." />
+      <p class="muted">
+        Generate a token in HireBoard → Automation → Settings. The token is shown only once.
+      </p>
+      <button id="save" type="button">Save</button>
+      <button id="signout" type="button" class="ghost">Sign out (clear token)</button>
+      <p id="status" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>Profile</h2>
+      <p class="muted">Edit reusable values used to autofill forms.</p>
+      <div id="fields"></div>
+      <button id="save-fields" type="button">Save profile</button>
+      <p id="fields-status" class="muted"></p>
+    </section>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

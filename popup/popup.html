@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>HireBoard Autofill</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="hb-pop-head">
+      <div class="hb-pop-title">HireBoard Autofill</div>
+      <a id="link-options" class="hb-link" href="#">Settings</a>
+    </header>
+
+    <section id="signin" class="hb-card hidden">
+      <p>Connect this extension to your HireBoard account.</p>
+      <ol>
+        <li>Open HireBoard → <strong>Automation → Settings</strong>.</li>
+        <li>Click <strong>Generate extension token</strong>, copy it.</li>
+        <li>Paste below.</li>
+      </ol>
+      <label>API base URL</label>
+      <input id="api-base" type="text" placeholder="http://localhost:3000/api/v1" />
+      <label>Token</label>
+      <input id="api-token" type="password" placeholder="hb_ext_..." />
+      <button id="save-creds" type="button" class="primary">Save</button>
+    </section>
+
+    <section id="connected" class="hb-card hidden">
+      <button id="run-fill" type="button" class="primary">Fill this form</button>
+      <button id="open-mapper" type="button" class="ghost">Map unknown fields…</button>
+      <p class="hb-meta" id="status-line">Loading…</p>
+    </section>
+
+    <section id="mapper" class="hb-card hidden">
+      <header class="hb-row">
+        <strong>Map unknown fields</strong>
+        <button id="back-from-mapper" class="hb-link">Back</button>
+      </header>
+      <p class="hb-meta">Pick a HireBoard key for each unknown form field on this page.</p>
+      <div id="mapper-list"></div>
+      <button id="save-mappings" type="button" class="primary">Save mappings</button>
+    </section>
+
+    <footer class="hb-pop-foot">
+      <span class="hb-meta" id="footer-line">v0.1.0</span>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
